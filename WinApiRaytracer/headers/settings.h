@@ -9,9 +9,9 @@
 // extern kullanarak çoklu tanım (multiple definition) hatasını önlüyoruz
 extern bool STisRunning;
 
-constexpr int STScreenWidth = 750;
-constexpr int STScreenHeight = 750;
-constexpr float STScreenRatio = STScreenWidth / STScreenHeight;
+constexpr int STScreenWidth = 1280;
+constexpr int STScreenHeight = 720;
+constexpr float STScreenRatio = static_cast<float>(STScreenWidth) / static_cast<float>(STScreenHeight);
 
 constexpr int OBJPoolSize = 128;
 
@@ -20,6 +20,6 @@ constexpr float STCameraSpeed = 1.0f;
 
 constexpr float STFOV = 75.0f;
 
-constexpr int STThreadCount = 15;
+constexpr int STThreadCount = 14;
 
 #endif

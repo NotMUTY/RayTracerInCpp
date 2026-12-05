@@ -70,6 +70,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     }
 
     ShowWindow(hwnd, nCmdShow);
+    RECT rect = { 100, 100, STScreenWidth, STScreenHeight };
+    DWORD style = WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX;
+    AdjustWindowRect(&rect, style, FALSE);
 
     Rhdc = GetDC(hwnd);
     STisRunning = true;
@@ -132,7 +135,7 @@ void InitSun(){
     Sun = Object::CreateObj<OBJSun>(FVector3D(0, 0, 0), Quaternion(FVector3D(45, 45, 0)), FVector3D::Unit(), true, 1);
 }
 
-void InitWorld(){
+void InitWorld(){   
     InitCamera();
     InitSun();
     SetCursorPos((int)(STScreenWidth / 2.0f), (int)(STScreenHeight / 2.0f));
@@ -142,11 +145,11 @@ void InitWorld(){
 
 
 void Start(){
-    Object::CreateObj<OBJSphere>(FVector3D(0, 0, 0), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 1);
-    Object::CreateObj<OBJSphere>(FVector3D(0, 0, 20), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 2);
-    Object::CreateObj<OBJSphere>(FVector3D(0, 20, 40), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 5);
-    Object::CreateObj<OBJSphere>(FVector3D(30, 20, 40), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 20);
-    Object::CreateObj<OBJSphere>(FVector3D(0, -2005, 0), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 2000);
+    Object::CreateObj<OBJSphere>(FVector3D(0, 0, 0), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 1, MATMaterial(255, 0, 0));
+    Object::CreateObj<OBJSphere>(FVector3D(0, 0, 20), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 2, MATMaterial(255, 255, 0));
+    Object::CreateObj<OBJSphere>(FVector3D(0, 20, 40), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 5, MATMaterial(255, 255, 255));
+    Object::CreateObj<OBJSphere>(FVector3D(30, 20, 40), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 20, MATMaterial(0, 255, 0));
+    Object::CreateObj<OBJSphere>(FVector3D(0, -2005, 0), Quaternion(0, 0, 0, 1), FVector3D::Unit(), true, 2000, MATMaterial(255, 0, 255));
 }
 
 void Update(){
@@ -168,6 +171,10 @@ void Update(){
     }
     if (GetAsyncKeyState('E') & 0x8000) {
         Camera->Position = Camera->Position + (Camera->GetUpVector() * STCameraSpeed);
+    }
+
+    if (GetAsyncKeyState('X') & 0x8000) {
+        STisRunning = false;
     }
 
     POINT CursorPos;

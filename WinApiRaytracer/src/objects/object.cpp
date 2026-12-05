@@ -26,9 +26,6 @@ FVector3D OBJObject::GetUpVector() const {
     return FVector3D(x, y, z);
 }
 
-
-namespace Object {
-
-    
-
+void OBJObject::SetMaterial(const MATMaterial m){
+    this->Material = m;
 }

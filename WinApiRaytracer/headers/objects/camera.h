@@ -33,5 +33,4 @@ class OBJCamera : public OBJObject {
         VPlane.Height = VPlane.Width / STScreenRatio;
         VPlane.HalfHeight = VPlane.Height / 2;
     };
-
 };

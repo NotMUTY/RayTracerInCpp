@@ -105,7 +105,7 @@ void RRenderScreen(){
                     Brightness = 0;
                 Brightness *= 255;
                 int PixelBrightness = static_cast<int>(Brightness);
-                RPixels[(y * STScreenWidth) + x] = HEX_RGB(PixelBrightness, PixelBrightness, PixelBrightness); 
+                RPixels[(y * STScreenWidth) + x] = HEX_RGB(PixelBrightness * Object->Material.x, PixelBrightness  * Object->Material.y, PixelBrightness * Object->Material.z); 
             }
             
         }
@@ -190,7 +190,7 @@ void RenderRowByStep(int Step, int StartY){
                     Brightness = 0;
                 Brightness *= 255;
                 int PixelBrightness = static_cast<int>(Brightness);
-                RPixels[(y * STScreenWidth) + x] = HEX_RGB(PixelBrightness, PixelBrightness, PixelBrightness); 
+                RPixels[(y * STScreenWidth) + x] = HEX_RGB(-PixelBrightness * NearestObj->Material.Color.fx, -PixelBrightness  * NearestObj->Material.Color.fy, -PixelBrightness * NearestObj->Material.Color.fz); 
             }
             
         }

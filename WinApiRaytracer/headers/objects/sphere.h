@@ -7,7 +7,7 @@ class OBJSphere : public OBJObject {
 
     OBJSphere() : OBJObject(), Radius(1) {};
 
-    OBJSphere(FVector3D p, Quaternion r, FVector3D s, bool ia, float rd) :
-        OBJObject(p, r, s, OSPHERE, ia), Radius(rd) {};
+    OBJSphere(FVector3D p, Quaternion r, FVector3D s, bool ia, float rd, MATMaterial m) :
+        OBJObject(p, r, s, OSPHERE, ia, m), Radius(rd) {};
 
 };
