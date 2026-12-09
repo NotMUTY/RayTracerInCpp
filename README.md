@@ -44,3 +44,5 @@ Basically, it shoots rays from the camera through the viewplane into infinity. I
 * **Spawning:** Call `Object::CreateObj(position, rotation, scale, isActive, OBJEXTRAARGS...)` and it spawns.
 
 > **HARD LIMIT:** Only **128 objects** are allowed in the world at the same time! Camera and Sun live in the same object array, so you practically get **126** slots for your spheres.
+
+[![Architecture diagram of notmuty/raytracerincpp](https://gitdiagram.com/notmuty/raytracerincpp/diagram.png)](https://gitdiagram.com/notmuty/raytracerincpp?utm_source=readme&utm_medium=picture)
